@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人主页</title>
+  <meta name="description" content="我的个人主页：关于我、项目作品与学习笔记。">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/config.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" id="brand-name">我的主页</a>
+      <nav aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="#about">关于</a></li>
+          <li><a href="#projects">项目</a></li>
+          <li><a href="#notes">笔记</a></li>
+          <li><a href="#contact">联系</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="top">
+      <div class="hero-text reveal">
+        <p class="eyebrow">你好，我是</p>
+        <h1><span class="gradient-text" id="hero-name">你的名字</span></h1>
+        <p class="hero-tagline" id="hero-tagline"></p>
+        <p class="hero-intro" id="hero-intro"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">看看我的项目</a>
+          <a class="btn btn-ghost" id="hero-github" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="avatar" aria-hidden="true">
+          <div class="avatar-inner" id="avatar-inner">名</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">About</p>
+          <h2>关于我</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal" id="about-text"></div>
+          <div class="about-card reveal">
+            <h3 class="card-heading">技能与工具</h3>
+            <ul class="skill-list" id="skill-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Projects</p>
+          <h2>项目作品</h2>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-eyebrow">Notes</p>
+          <h2>学习笔记</h2>
+        </div>
+        <ul class="posts-list" id="posts-list"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <p class="section-eyebrow">Contact</p>
+          <h2 id="contact-title">想聊聊？欢迎联系我</h2>
+          <p id="contact-desc"></p>
+          <div class="contact-actions" id="contact-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> <span id="footer-name"></span> · 用纯 HTML / CSS / JavaScript 搭建，托管于 GitHub Pages</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p style="text-align:center;padding:24px">这个站点使用 JavaScript 渲染内容，请在浏览器中启用后刷新。</p>
+  </noscript>
+</body>
+</html>
