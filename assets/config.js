@@ -31,7 +31,7 @@ window.SITE_CONFIG = {
 
   // 联系方式
   email: "you@example.com",
-  github: "https://github.com/your-username",
+  github: "https://github.com/byx365",
   location: "中国",
 
   // 联系区域的文案
@@ -44,8 +44,8 @@ window.SITE_CONFIG = {
       title: "个人主页",
       desc: "就是你现在看到的这个网站：零成本、纯静态、支持深色模式和手机访问。",
       tags: ["HTML", "CSS", "JavaScript"],
-      link: "https://your-username.github.io",
-      repo: "https://github.com/your-username/your-username.github.io"
+      link: "https://byx365.github.io",
+      repo: "https://github.com/byx365/byx365.github.io"
     },
     {
       title: "项目二",
