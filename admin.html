@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 · 个人主页</title>
+  <meta name="description" content="个人主页内容管理后台。">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/supabase-config.js" defer></script>
+  <script src="assets/store.js" defer></script>
+  <script src="assets/markdown.js" defer></script>
+  <script src="assets/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">← 返回主页</a>
+      <nav aria-label="后台导航"></nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-card" id="login-view">
+      <h1>后台登录</h1>
+      <p class="muted">用管理员邮箱和密码登录后，可以修改站点资料、项目和文章。</p>
+      <form id="login-form" novalidate>
+        <div class="form-row">
+          <label for="login-email">邮箱</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+        </div>
+        <div class="form-row">
+          <label for="login-password">密码</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button class="btn btn-primary" id="login-btn" type="submit">登录</button>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="admin-topbar">
+        <div>
+          <h1>内容管理</h1>
+          <p class="muted">已登录：<span id="account-email"></span></p>
+        </div>
+        <div class="admin-actions">
+          <a class="btn btn-ghost" href="index.html" target="_blank" rel="noopener">查看网站 ↗</a>
+          <button class="btn btn-ghost" id="logout-btn" type="button">退出登录</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="内容类型">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="settings">站点资料</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="projects">项目</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="posts">文章</button>
+      </div>
+
+      <p class="notice" id="app-message" role="status" aria-live="polite"></p>
+
+      <section class="admin-panel" data-panel="settings">
+        <form id="settings-form" class="admin-form">
+          <h2>站点资料</h2>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="setting-name">名字（必填）</label>
+              <input id="setting-name" type="text" required>
+            </div>
+            <div class="form-row">
+              <label for="setting-initials">头像文字</label>
+              <input id="setting-initials" type="text" maxlength="4">
+            </div>
+            <div class="form-row">
+              <label for="setting-avatar">头像图片地址</label>
+              <input id="setting-avatar" type="text" placeholder="留空显示头像文字；可填图片 URL 或 assets/... 路径">
+            </div>
+            <div class="form-row">
+              <label for="setting-github">GitHub 地址</label>
+              <input id="setting-github" type="url" placeholder="https://github.com/你的用户名">
+            </div>
+            <div class="form-row">
+              <label for="setting-tagline">一句话身份</label>
+              <input id="setting-tagline" type="text">
+            </div>
+            <div class="form-row">
+              <label for="setting-email">邮箱</label>
+              <input id="setting-email" type="email" placeholder="you@example.com">
+            </div>
+            <div class="form-row">
+              <label for="setting-location">所在地</label>
+              <input id="setting-location" type="text">
+            </div>
+            <div class="form-row">
+              <label for="setting-contact-title">联系区标题</label>
+              <input id="setting-contact-title" type="text">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="setting-contact-desc">联系区说明</label>
+            <textarea id="setting-contact-desc" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="setting-intro">首页自我介绍</label>
+            <textarea id="setting-intro" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="setting-about">关于我（每行一段）</label>
+            <textarea id="setting-about" rows="6"></textarea>
+            <p class="admin-help">每一行会显示成一段。</p>
+          </div>
+          <div class="form-row">
+            <label for="setting-skills">技能标签（用逗号分隔）</label>
+            <input id="setting-skills" type="text" placeholder="HTML, CSS, JavaScript">
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="settings-submit" type="submit">保存站点资料</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel" data-panel="projects" hidden>
+        <div class="admin-section">
+          <h2>已有项目</h2>
+          <ul class="admin-list" id="projects-list"></ul>
+        </div>
+        <form id="project-form" class="admin-form">
+          <h2 id="project-form-title">添加项目</h2>
+          <input type="hidden" id="project-id">
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="project-title">标题（必填）</label>
+              <input id="project-title" type="text" required>
+            </div>
+            <div class="form-row">
+              <label for="project-tags">标签（用逗号分隔）</label>
+              <input id="project-tags" type="text" placeholder="Python, 数据处理">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="project-description">项目简介</label>
+            <textarea id="project-description" rows="4"></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="project-link">查看链接</label>
+              <input id="project-link" type="url" placeholder="https://...">
+            </div>
+            <div class="form-row">
+              <label for="project-repo">源码链接</label>
+              <input id="project-repo" type="url" placeholder="https://github.com/...">
+            </div>
+            <div class="form-row">
+              <label for="project-sort">排序数字（越小越靠前）</label>
+              <input id="project-sort" type="number" min="0" step="1" value="0">
+            </div>
+          </div>
+          <div class="checkbox-row">
+            <input id="project-visible" type="checkbox" checked>
+            <label for="project-visible">在前台显示这个项目</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="project-submit" type="submit">添加项目</button>
+            <button class="btn btn-ghost" id="project-reset" type="button">清空 / 新建</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-panel" data-panel="posts" hidden>
+        <div class="admin-section">
+          <h2>已有文章</h2>
+          <ul class="admin-list" id="posts-list-admin"></ul>
+        </div>
+        <form id="post-form" class="admin-form">
+          <h2 id="post-form-title">写文章</h2>
+          <input type="hidden" id="post-id">
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="post-title">标题（必填）</label>
+              <input id="post-title" type="text" required>
+            </div>
+            <div class="form-row">
+              <label for="post-slug">URL 标识（slug）</label>
+              <input id="post-slug" type="text" placeholder="留空会自动生成，例如 my-first-post">
+              <p class="admin-help">只能用小写字母、数字和连字符。</p>
+            </div>
+            <div class="form-row">
+              <label for="post-date">日期</label>
+              <input id="post-date" type="date">
+            </div>
+            <div class="form-row">
+              <label for="post-category">分类</label>
+              <input id="post-category" type="text" placeholder="学习笔记">
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="post-summary">摘要</label>
+            <textarea id="post-summary" rows="3"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="post-content">正文（Markdown）</label>
+            <textarea id="post-content" class="code-area" spellcheck="false"></textarea>
+            <p class="admin-help">支持标题（##）、列表、粗体、链接、引用、代码块等 Markdown 语法。</p>
+          </div>
+          <div class="checkbox-row">
+            <input id="post-published" type="checkbox" checked>
+            <label for="post-published">发布（取消勾选则保存为草稿，前台不显示）</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="post-submit" type="submit">发布文章</button>
+            <button class="btn btn-ghost" id="post-preview-btn" type="button">预览 Markdown</button>
+            <button class="btn btn-ghost" id="post-reset" type="button">清空 / 新建</button>
+          </div>
+          <div class="preview-box post-body" id="post-preview" hidden></div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>后台管理 · 内容保存在 Supabase，由数据库 RLS 校验管理员身份</p>
+    </div>
+  </footer>
+</body>
+</html>

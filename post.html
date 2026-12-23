@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习笔记</title>
+  <meta name="description" content="个人主页的学习笔记与文章。">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+  <script src="assets/supabase-config.js" defer></script>
+  <script src="assets/store.js" defer></script>
+  <script src="assets/markdown.js" defer></script>
+  <script src="assets/post.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">← 返回主页</a>
+      <nav aria-label="文章导航"></nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <a class="back-link" href="index.html#notes">← 返回学习笔记</a>
+    <p class="post-meta" id="post-meta"></p>
+    <h1 class="post-title" id="post-title">加载中…</h1>
+    <p class="post-status" id="post-status" role="status">正在加载文章…</p>
+    <article class="post-body" id="post-body" hidden></article>
+
+    <div class="post-footer">
+      <a href="index.html">← 返回主页</a>
+      <a href="index.html#notes">更多笔记 →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>内容由 Supabase 动态管理 · 托管于 GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
